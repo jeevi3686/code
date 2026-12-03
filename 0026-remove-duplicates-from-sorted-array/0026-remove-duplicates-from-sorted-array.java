@@ -3,7 +3,7 @@ class Solution {
         int n = nums.length;
         int low=0;
         int high =1;
-        int res=0;
+        int res=1;
 
         while(high<n){
             if(nums[high]==nums[high-1]){
@@ -16,7 +16,7 @@ class Solution {
                 res++;
             }
         }
-        return res+1;
+        return res;
 
 
         
