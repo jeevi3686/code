@@ -1,10 +1,9 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
         int n = nums.length;
-
-        int low =0;
+        int low=0;
         int high =1;
-        int res = 1;
+        int res=0;
 
         while(high<n){
             if(nums[high]==nums[high-1]){
@@ -16,12 +15,10 @@ class Solution {
                 high++;
                 res++;
             }
-
-            
-
-            
         }
-        return res;
+        return res+1;
+
+
         
     }
 }
