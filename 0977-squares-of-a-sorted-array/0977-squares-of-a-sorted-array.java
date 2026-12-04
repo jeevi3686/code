@@ -1,26 +1,30 @@
 class Solution {
     public int[] sortedSquares(int[] nums) {
+
         int n = nums.length;
 
-        int res[] = new int[n];
-
-        int low =0;
+        int low=0;
         int high=n-1;
-        int pos = high;
 
-        while(low<=high){
-            if(Math.abs(nums[low])>=Math.abs(nums[high])){
-                res[pos]=nums[low]*nums[low];
+        int[] res=new int[n];
+
+        for(int i=n-1;i>=0;i--){
+            int a=nums[low]*nums[low];
+            int b=nums[high]*nums[high];
+
+            if(a>b){
+                res[i]=a;
                 low++;
-
             }
             else{
-                res[pos] = nums[high]*nums[high];
+                res[i]=b;
                 high--;
             }
-            pos--;
+
 
         }
         return res;
+
+        
     }
 }
