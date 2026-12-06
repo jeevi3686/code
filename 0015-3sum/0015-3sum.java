@@ -1,48 +1,44 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        int n = nums.length;
+        int n =nums.length;
         Arrays.sort(nums);
-        List<List<Integer>> list = new ArrayList<>();
-        
+        List<List<Integer>> res = new ArrayList<>();
+
         for(int i=0;i<n-2;i++){
-            if (i > 0 && nums[i] == nums[i - 1]) {
+            int low=i+1;
+            int high=n-1;
+            int find=-nums[i];
+
+            if(i>0 && nums[i]==nums[i-1]){
                 continue;
             }
 
-            int left = i+1;
-            int right = n-1;
-            int find = -1*nums[i];
-            
-            while(left<right){
-                int sum = nums[left]+nums[right];
-                
-                if(sum==find){
-                    list.add(Arrays.asList(nums[i],nums[left],nums[right]));
-                    left++;
-                    right--;
-                    // Skip duplicate left values
-                    while (left < right &&
-                           nums[left] == nums[left - 1]) {
-                        left++;
-                    }
+            while(low<high){
+                int sum=nums[low]+nums[high];
 
-                    // Skip duplicate right values
-                    while (left < right &&
-                           nums[right] == nums[right + 1]) {
-                        right--;
+                if(sum==find){
+                    res.add(Arrays.asList(nums[i],nums[low],nums[high]));
+                    low++;
+                    high--;
+
+                    while(low<high && nums[low]==nums[low-1]){
+                        low++;
                     }
-                    
-                    
+                    while(low<high && nums[high]==nums[high+1]){
+                        high--;
+                    }
                 }
                 else if(sum>find){
-                    right--;
+                    high--;
                 }
                 else{
-                    left++;
+                    low++;
                 }
             }
             
         }
-        return list;
+        return res;
+
+        
     }
 }
