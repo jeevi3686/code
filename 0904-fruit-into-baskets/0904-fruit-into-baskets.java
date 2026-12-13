@@ -18,8 +18,8 @@ class Solution {
                 low++;
             }
             else{
-                
-                res=Math.max(res,high-low+1);
+                int length=high-low+1;
+                res=Math.max(res,length);
             }
         }
         return res;
