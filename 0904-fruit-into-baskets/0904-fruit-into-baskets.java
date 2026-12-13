@@ -17,10 +17,10 @@ class Solution {
                 }
                 low++;
             }
-            else{
-                int length=high-low+1;
-                res=Math.max(res,length);
-            }
+            
+            int length=high-low+1;
+            res=Math.max(res,length);
+            
         }
         return res;
         
