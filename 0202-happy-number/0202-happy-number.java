@@ -15,8 +15,8 @@ class Solution {
 
         while(fast!=1){
             slow = sum(slow);
-            fast=sum(fast);
-            fast=sum(fast);
+            fast=sum(sum(fast));
+            
 
             if(slow == fast && slow!=1){
                 return false;
